@@ -8,14 +8,24 @@ const startServer = async () => {
   try {
     // Verificar conexión con la base de datos
     await prisma.$queryRaw`SELECT 1`;
-    console.log('✅ Conectado a Supabase PostgreSQL');
+    console.log('Conectado a Supabase PostgreSQL');
 
-    app.listen(PORT, () => {
-      console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`);
-      console.log(`📚 Swagger disponible en http://localhost:${PORT}/api-docs`);
+    const server = app.listen(PORT, () => {
+      console.log(`Servidor corriendo en http://localhost:${PORT}`);
+      console.log(`Swagger disponible en http://localhost:${PORT}/api-docs`);
     });
+
+    // Cerrar conexión de Prisma al terminar el proceso
+    const shutdown = async () => {
+      await prisma.$disconnect();
+      server.close();
+      process.exit(0);
+    };
+
+    process.on('SIGINT', shutdown);
+    process.on('SIGTERM', shutdown);
   } catch (err) {
-    console.error('❌ Error al conectar con la base de datos:', err);
+    console.error('Error al conectar con la base de datos:', err);
     process.exit(1);
   }
 };

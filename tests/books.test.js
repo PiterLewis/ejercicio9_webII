@@ -75,12 +75,13 @@ describe('Books Endpoints', () => {
       expect(res.body).toHaveProperty('pagination');
     });
 
-    it('debería aceptar filtros de género', async () => {
+    it('debería aceptar filtros de género y título', async () => {
       const res = await request(app)
-        .get('/api/books?genre=Fantasía')
+        .get('/api/books?genre=Test&title=Prueba&available=true')
         .expect(200);
 
       expect(res.body).toHaveProperty('data');
+      expect(res.body).toHaveProperty('pagination');
     });
   });
 

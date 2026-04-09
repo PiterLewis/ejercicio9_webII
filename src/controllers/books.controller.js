@@ -8,6 +8,7 @@ export const getBooksCtrl = async (req, res) => {
     const {
       genre,
       author,
+      title,
       available,
       page = 1,
       limit = 10
@@ -20,6 +21,9 @@ export const getBooksCtrl = async (req, res) => {
     }
     if (author) {
       where.author = { contains: author, mode: 'insensitive' };
+    }
+    if (title) {
+      where.title = { contains: title, mode: 'insensitive' };
     }
     if (available === 'true') {
       where.available = { gt: 0 };
