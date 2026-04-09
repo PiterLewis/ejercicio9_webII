@@ -19,6 +19,9 @@
   "keywords": ["biblioteca", "prisma", "supabase", "express", "jwt"],
   "author": "",
   "license": "ISC",
+  "prisma": {
+    "seed": "node --env-file=.env prisma/seed.js"
+  },
   "dependencies": {
     "@prisma/client": "^6.2.1",
     "bcryptjs": "^2.4.3",

@@ -68,7 +68,7 @@ const options = {
       }
     }
   },
-  apis: ['./src/routes/*.js']
+  apis: ['./src/routes/*.js', './src/routes/**/*.js']
 };
 
 export default swaggerJsdoc(options);

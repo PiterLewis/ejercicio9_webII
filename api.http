@@ -169,6 +169,20 @@ Authorization: Bearer {{token}}
 DELETE {{baseUrl}}/reviews/1
 Authorization: Bearer {{token}}
 
+# ==================== STATS ====================
+
+###
+
+### Estadísticas generales (LIBRARIAN/ADMIN)
+GET {{baseUrl}}/stats
+Authorization: Bearer {{token}}
+
+###
+
+### Marcar préstamos vencidos y obtener lista (LIBRARIAN/ADMIN)
+PUT {{baseUrl}}/stats/overdue
+Authorization: Bearer {{token}}
+
 # ==================== HEALTH ====================
 
 ###
